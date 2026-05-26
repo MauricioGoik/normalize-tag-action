@@ -1,0 +1,33 @@
+name: test-local-action
+
+on:
+  workflow_dispatch:
+    inputs:
+      raw_value:
+        description: Texto a normalizar
+        required: true
+        default: " Release Candidate Mayo 2026 "
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v5
+
+      - name: Ejecutar action local
+        id: normalize
+        uses: ./
+        with:
+          raw_value: ${{ github.event.inputs.raw_value }}
+          prefix: app
+          separator: "-"
+          max_length: "30"
+
+      - name: Ver outputs
+        run: |
+          echo "normalized_tag=${{ steps.normalize.outputs.normalized_tag }}"
+          echo "was_modified=${{ steps.normalize.outputs.was_modified }}"
+          echo "length=${{ steps.normalize.outputs.length }}"
+          echo 'summary_json=${{ steps.normalize.outputs.summary_json }}'
