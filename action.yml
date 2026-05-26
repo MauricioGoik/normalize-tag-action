@@ -1,0 +1,37 @@
+name: Normalize Tag Action
+description: Normaliza texto y devuelve un tag reutilizable para workflows
+
+inputs:
+  raw_value:
+    description: Texto original a normalizar
+    required: true
+  prefix:
+    description: Prefijo opcional que se antepone al resultado
+    required: false
+    default: ""
+  separator:
+    description: Separador permitido (-, _ o .)
+    required: false
+    default: "-"
+  max_length:
+    description: Longitud máxima del tag final
+    required: false
+    default: "40"
+
+outputs:
+  normalized_tag:
+    description: Tag normalizado final
+  was_modified:
+    description: Indica si el valor cambió tras la normalización
+  length:
+    description: Longitud final del tag
+  summary_json:
+    description: Resumen estructurado del procesamiento
+
+runs:
+  using: node20
+  main: dist/index.js
+
+branding:
+  icon: tag
+  color: blue
